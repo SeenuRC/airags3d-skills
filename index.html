@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I made these AI videos — AIRAGS 3D</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Times New Roman", serif; background: #f4efe6; color: #1c2430; }
+  header, main, footer { width: min(980px, calc(100% - 32px)); margin: 0 auto; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 8px; }
+  .brand { font-family: system-ui, sans-serif; font-weight: 700; letter-spacing: .04em; }
+  .brand small { display: block; font-weight: 500; color: #5c6b7a; letter-spacing: .12em; font-size: 11px; }
+  a { color: #0b5f8a; }
+  h1 { font-size: clamp(36px, 6vw, 64px); line-height: .95; margin: 18px 0 12px; }
+  .lead { font-size: 20px; max-width: 38rem; }
+  .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 28px 0; }
+  figure { margin: 0; background: #fff; border: 1px solid #e1d8c8; border-radius: 18px; overflow: hidden; }
+  figure img { width: 100%; display: block; aspect-ratio: 9/14; object-fit: cover; }
+  figcaption { padding: 12px 14px 14px; font-family: system-ui, sans-serif; font-size: 14px; }
+  .panel { background: #fff; border: 1px solid #e1d8c8; border-radius: 18px; padding: 22px; margin: 18px 0 32px; }
+  .tag { font-family: system-ui, sans-serif; font-size: 12px; letter-spacing: .12em; color: #0b5f8a; }
+  label { display: block; font-family: system-ui, sans-serif; margin: 14px 0 6px; }
+  input { width: 100%; padding: 12px; border: 1px solid #c9bfae; border-radius: 10px; font-size: 16px; }
+  button, .btn { display: inline-block; margin-top: 12px; border: 0; border-radius: 999px; padding: 12px 18px; background: #123047; color: #fff; font-size: 16px; text-decoration: none; cursor: pointer; font-family: system-ui, sans-serif; }
+  button.secondary { background: #e7eef2; color: #123047; }
+  .error { color: #9b2c2c; font-family: system-ui, sans-serif; }
+  .fine { font-family: system-ui, sans-serif; color: #5c6b7a; font-size: 13px; }
+  [hidden] { display: none !important; }
+  footer { padding: 0 0 36px; font-family: system-ui, sans-serif; color: #5c6b7a; font-size: 14px; }
+  @media (max-width: 700px) { .videos { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AIRAGS 3D<small>AI VIDEO SKILLS</small></div>
+  <a href="https://x.com/AIRAGS3D">@AIRAGS3D</a>
+</header>
+<main>
+  <p class="tag">HOW THESE VIDEOS WERE MADE</p>
+  <h1>I made these AI videos with a set of AI skills.</h1>
+  <p class="lead">Both clips below are 60-second AIRAGS 3D animations with AI narration, from the animal and science stories on this account. If you want the skills, unlock the download below.</p>
+
+  <div class="videos">
+    <figure>
+      <a href="https://x.com/AIRAGS3D/status/2132644180656627907"><img src="assets/pufferfish.jpg" alt="Pufferfish animation from AIRAGS 3D"></a>
+      <figcaption><a href="https://x.com/AIRAGS3D/status/2132644180656627907">Pufferfish sand circle</a> — a tiny pufferfish draws a circle nearly two meters wide.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://x.com/AIRAGS3D/status/2132644235765555630"><img src="assets/octopus.jpg" alt="Octopus animation from AIRAGS 3D"></a>
+      <figcaption><a href="https://x.com/AIRAGS3D/status/2132644235765555630">Octopus and coconut shells</a> — an octopus carries two coconut shells across the seafloor.</figcaption>
+    </figure>
+  </div>
+
+  <section class="panel" id="access">
+    <div class="tag">FREE DOWNLOAD</div>
+    <h2>Unlock the skills</h2>
+
+    <div id="step1">
+      <p>Paste the link to the AIRAGS 3D post that brought you here.</p>
+      <label for="posturl">X post link</label>
+      <input id="posturl" type="url" placeholder="https://x.com/AIRAGS3D/status/…" autocomplete="off">
+      <p class="error" id="error" hidden></p>
+      <button type="button" id="continue">Continue</button>
+      <p class="fine">The link has to be a post from @AIRAGS3D. This check stays on this device.</p>
+    </div>
+
+    <div id="step2" hidden>
+      <p>Follow @AIRAGS3D on X, then come back here and confirm.</p>
+      <a class="btn" id="follow" href="https://x.com/intent/follow?screen_name=AIRAGS3D" target="_blank" rel="noopener noreferrer">Follow @AIRAGS3D</a>
+      <button type="button" id="confirm" disabled>I've followed · Unlock</button>
+      <p><button type="button" class="secondary" id="back">Change post link</button></p>
+      <p class="fine">Follow confirmation is self-reported. This page does not log into X or check the follow.</p>
+    </div>
+
+    <div id="step3" hidden>
+      <p>The skills are unlocked. Download the guide for making these 60-second animal and science animations.</p>
+      <a class="btn" href="airags3d-ai-video-skills.txt" download>Download the skills</a>
+      <p><button type="button" class="secondary" id="reset">Reset access</button></p>
+    </div>
+  </section>
+</main>
+<footer>
+  AIRAGS 3D · <a href="https://x.com/AIRAGS3D">@AIRAGS3D</a>.
+</footer>
+<script>
+  const allowed = [
+    "2132644180656627907",
+    "2132644235765555630"
+  ];
+  const step1 = document.getElementById("step1");
+  const step2 = document.getElementById("step2");
+  const step3 = document.getElementById("step3");
+  const error = document.getElementById("error");
+  const input = document.getElementById("posturl");
+  const confirmBtn = document.getElementById("confirm");
+
+  function show(step) {
+    step1.hidden = step !== 1;
+    step2.hidden = step !== 2;
+    step3.hidden = step !== 3;
+  }
+
+  function postId(value) {
+    try {
+      const url = new URL(value.trim());
+      const host = url.hostname.replace(/^www\./, "");
+      if (host !== "x.com" && host !== "twitter.com") return "";
+      const match = url.pathname.match(/^\/AIRAGS3D\/status\/(\d+)/i);
+      return match ? match[1] : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  document.getElementById("continue").addEventListener("click", () => {
+    const id = postId(input.value);
+    if (!allowed.includes(id)) {
+      error.hidden = false;
+      error.textContent = "Paste the pufferfish or octopus post link from @AIRAGS3D.";
+      return;
+    }
+    error.hidden = true;
+    localStorage.setItem("airags3d-post", id);
+    show(2);
+  });
+
+  document.getElementById("follow").addEventListener("click", () => {
+    confirmBtn.disabled = false;
+  });
+
+  confirmBtn.addEventListener("click", () => {
+    localStorage.setItem("airags3d-unlocked", "1");
+    show(3);
+  });
+
+  document.getElementById("back").addEventListener("click", () => show(1));
+  document.getElementById("reset").addEventListener("click", () => {
+    localStorage.removeItem("airags3d-post");
+    localStorage.removeItem("airags3d-unlocked");
+    confirmBtn.disabled = true;
+    show(1);
+  });
+
+  if (localStorage.getItem("airags3d-unlocked") === "1") show(3);
+  else if (localStorage.getItem("airags3d-post")) show(2);
+</script>
+</body>
+</html>
