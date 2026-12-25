@@ -58,19 +58,19 @@
     <h2>Unlock the skills</h2>
 
     <div id="step1">
-      <p>Paste the link to the AIRAGS 3D post that brought you here.</p>
-      <label for="posturl">X post link</label>
+      <p>Paste the link to the AIRAGS 3D article that brought you here.</p>
+      <label for="posturl">X article link</label>
       <input id="posturl" type="url" placeholder="https://x.com/AIRAGS3D/status/…" autocomplete="off">
       <p class="error" id="error" hidden></p>
       <button type="button" id="continue">Continue</button>
-      <p class="fine">The link has to be a post from @AIRAGS3D. This check stays on this device.</p>
+      <p class="fine">The link has to be the AIRAGS 3D article. This check stays on this device.</p>
     </div>
 
     <div id="step2" hidden>
       <p>Follow @AIRAGS3D on X, then come back here and confirm.</p>
       <a class="btn" id="follow" href="https://x.com/intent/follow?screen_name=AIRAGS3D" target="_blank" rel="noopener noreferrer">Follow @AIRAGS3D</a>
       <button type="button" id="confirm" disabled>I've followed · Unlock</button>
-      <p><button type="button" class="secondary" id="back">Change post link</button></p>
+      <p><button type="button" class="secondary" id="back">Change article link</button></p>
       <p class="fine">Follow confirmation is self-reported. This page does not log into X or check the follow.</p>
     </div>
 
@@ -86,8 +86,7 @@
 </footer>
 <script>
   const allowed = [
-    "2132644180656627907",
-    "2132644235765555630"
+    "2136311158579896404"
   ];
   const step1 = document.getElementById("step1");
   const step2 = document.getElementById("step2");
@@ -108,7 +107,10 @@
       const host = url.hostname.replace(/^www\./, "");
       if (host !== "x.com" && host !== "twitter.com") return "";
       const match = url.pathname.match(/^\/AIRAGS3D\/status\/(\d+)/i);
-      return match ? match[1] : "";
+      if (match) return match[1];
+      const article = url.pathname.match(/^\/i\/article\/(\d+)/i);
+      if (article && article[1] === "2136310368154882048") return "2136311158579896404";
+      return "";
     } catch (e) {
       return "";
     }
@@ -118,7 +120,7 @@
     const id = postId(input.value);
     if (!allowed.includes(id)) {
       error.hidden = false;
-      error.textContent = "Paste the pufferfish or octopus post link from @AIRAGS3D.";
+      error.textContent = "Paste the AIRAGS 3D article link.";
       return;
     }
     error.hidden = true;
